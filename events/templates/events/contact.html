@@ -1,0 +1,41 @@
+{% extends 'events/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 700px;">
+  <div class="card shadow-sm p-4">
+
+    <h2 class="mb-4 text-center fw-bold text-primary">Contact Us</h2>
+
+    {% if success %}
+    <div class="alert alert-success">
+      Your message has been sent successfully!
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        {{ form.name.label_tag }} 
+        {{ form.name }}
+      </div>
+      <div class="mb-3">
+        {{ form.email.label_tag }}
+        {{ form.email }}
+      </div>
+      <div class="mb-3">
+        {{ form.subject.label_tag }}
+        {{ form.subject }}
+      </div>
+      <div class="mb-3">
+        {{ form.message.label_tag }}
+        {{ form.message }}
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

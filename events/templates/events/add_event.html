@@ -1,0 +1,45 @@
+{% extends 'events/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width: 700px;">
+  <div class="card shadow-sm p-4">
+
+    <h2 class="mb-4 text-center fw-bold">Add New Event</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Event Title</label>
+        {{ form.title }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Description</label>
+        {{ form.description }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Date & Time</label>
+        {{ form.date }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Photo (optional)</label>
+        {{ form.photo }}
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg fw-bold">
+          Add Event
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

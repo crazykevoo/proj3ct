@@ -1,0 +1,27 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>{{ request.user.username }}'s Profile</h2>
+
+<img src="{{ request.user.profile.profile_picture.url }}"
+width="120"
+class="rounded-circle mb-3">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn btn-primary">
+Upload Picture
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
