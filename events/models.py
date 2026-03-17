@@ -7,14 +7,16 @@ class Event(models.Model):
     date = models.DateTimeField()
     photo = models.ImageField(upload_to='event_photos/', blank=True, null=True)
     created_by = models.ForeignKey(User, on_delete=models.CASCADE)
-
-    likes = models.ManyToManyField(User, related_name='liked_events', blank=True)
     
+    likes = models.ManyToManyField(User, related_name='liked_events', blank=True)
+    approved = models.BooleanField(default=False)  # <-- Admin approval
+
     def total_likes(self):
         return self.likes.count()
 
     def __str__(self):
         return self.title
+
 
 class Comment(models.Model):
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='comments')
@@ -24,6 +26,7 @@ class Comment(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.body[:20]}"
+
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
